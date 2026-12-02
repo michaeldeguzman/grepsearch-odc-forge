@@ -13,7 +13,8 @@ Use semantic search or BM25 to find the right document, then use these actions t
 | You need to | Use |
 |---|---|
 | Find which document answers a question | Semantic search or BM25 |
-| Find an exact ID, error code, name or heading inside one document | `GrepFile` |
+| Find the most relevant passages for a keyword query | BM25 |
+| Find every exact occurrence of an ID, error code or pattern in one document, with line numbers and a count, or confirm it isn't there | `GrepFile` |
 | Read the text around a match, or a section named in the outline | `ReadFileLines` |
 | Learn how an unfamiliar Markdown document is organised | `GetFileOutline` |
 | Handle a PDF or DOCX | Convert it to text or Markdown first. The binary error message suggests OmniDoc2MD. |
