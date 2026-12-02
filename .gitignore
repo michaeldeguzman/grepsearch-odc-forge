@@ -2,9 +2,13 @@ bin/
 obj/
 publish/
 *.zip
-spike-files/
+sample-files/
 .vs/
+.vscode/
 .idea/
 *.user
+*.code-workspace
 TestResults/
 .DS_Store
+.claude/
+.kiro/

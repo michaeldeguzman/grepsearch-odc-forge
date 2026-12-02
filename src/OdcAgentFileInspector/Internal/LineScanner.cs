@@ -4,7 +4,7 @@ using OutSystems.ExternalLibraries.SDK.FileStorage;
 
 namespace OdcAgentFileInspector.Internal;
 
-internal sealed record ScanResult(bool IsBinary, int LinesRead, long Bytes, bool TimedOut, bool StoppedByCaller);
+internal sealed record ScanResult(bool IsBinary, int LinesRead, long Bytes, bool TimedOut);
 
 /// <summary>Streams an ODC File line by line. Never loads the whole file.</summary>
 internal static class LineScanner
@@ -34,7 +34,7 @@ internal static class LineScanner
             }
 
             if (LooksBinary(prefix, got))
-                return new ScanResult(true, 0, got, false, false);
+                return new ScanResult(true, 0, got, false);
 
             replay = new ReplayStream(prefix, got, raw);
             using var reader = new StreamReader(replay, Encoding.UTF8, detectEncodingFromByteOrderMarks: true, bufferSize: 16 * 1024);
@@ -45,13 +45,13 @@ internal static class LineScanner
                 if (line is null) break;
                 lineNo++;
                 if (!onLine(lineNo, line))
-                    return new ScanResult(false, lineNo, replay.TotalBytes, false, true);
+                    return new ScanResult(false, lineNo, replay.TotalBytes, false);
             }
-            return new ScanResult(false, lineNo, replay.TotalBytes, false, false);
+            return new ScanResult(false, lineNo, replay.TotalBytes, false);
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
-            return new ScanResult(false, lineNo, replay?.TotalBytes ?? 0, true, false);
+            return new ScanResult(false, lineNo, replay?.TotalBytes ?? 0, true);
         }
         finally
         {

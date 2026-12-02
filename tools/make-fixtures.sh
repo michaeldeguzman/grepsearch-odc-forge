@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Generates synthetic log files (1 MB and 20 MB) and a synthetic Markdown spec for testing.
-# Output goes to spike-files/ (gitignored). Contains no real data.
+# Output goes to sample-files/ (gitignored). Contains no real data.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-mkdir -p spike-files
+mkdir -p sample-files
 
 gen() {
   local target_bytes=$1 out=$2
@@ -24,8 +24,8 @@ gen() {
   }' > "$out"
 }
 
-gen $((1 * 1024 * 1024))  spike-files/spike-1mb.log
-gen $((20 * 1024 * 1024)) spike-files/spike-20mb.log
+gen $((1 * 1024 * 1024))  sample-files/sample-1mb.log
+gen $((20 * 1024 * 1024)) sample-files/sample-20mb.log
 
 # Markdown fixture for ReadFileLines and GetFileOutline.
 # 1 H1 + 40 H2 + 200 H3 + 600 H4 = 841 real headings. Each H4 section also has a fenced block holding
@@ -53,10 +53,10 @@ awk 'BEGIN {
       }
     }
   }
-}' > spike-files/spike-spec.md
+}' > sample-files/sample-spec.md
 
-ls -l spike-files
-printf 'markdown lines=%s bytes=%s\n' "$(wc -l < spike-files/spike-spec.md)" "$(wc -c < spike-files/spike-spec.md)"
+ls -l sample-files
+printf 'markdown lines=%s bytes=%s\n' "$(wc -l < sample-files/sample-spec.md)" "$(wc -c < sample-files/sample-spec.md)"
 echo "Markdown expected: Headings 841 (1 H1, 40 H2, 200 H3, 600 H4); line 1 is the H1; ERR-4012 appears 600 times"
-printf 'lines: 1mb=%s 20mb=%s\n' "$(wc -l < spike-files/spike-1mb.log)" "$(wc -l < spike-files/spike-20mb.log)"
+printf 'lines: 1mb=%s 20mb=%s\n' "$(wc -l < sample-files/sample-1mb.log)" "$(wc -l < sample-files/sample-20mb.log)"
 echo "Search terms: ERR-4012 (every 5000th line), NEEDLE-UNIQUE-7731 (every 12345th line), ERROR (~1 in 7)"

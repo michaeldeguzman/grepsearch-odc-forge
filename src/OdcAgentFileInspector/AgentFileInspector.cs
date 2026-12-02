@@ -9,12 +9,19 @@ using OutSystems.ExternalLibraries.SDK.FileStorage.Exceptions;
 
 namespace OdcAgentFileInspector;
 
+/// <summary>
+/// Implements <see cref="IAgentFileInspector"/>. Streams the file line by line, applies fixed limits
+/// (output size, line length, scan time) and returns problems in <c>errorMessage</c> instead of throwing.
+/// </summary>
 public class AgentFileInspector : IAgentFileInspector
 {
     private readonly ILogger _logger;
 
+    /// <summary>Creates the library with the logger that ODC provides.</summary>
+    /// <param name="logger">Logger for unexpected errors. A null value falls back to a logger that discards everything.</param>
     public AgentFileInspector(ILogger logger) => _logger = logger ?? NullLogger.Instance;
 
+    /// <summary>Creates the library without logging. Used by tests and callers outside ODC.</summary>
     public AgentFileInspector() : this(NullLogger.Instance) { }
 
     /// <summary>Overall scan deadline. Tests shorten it; production uses Limits.ScanDeadline.</summary>
@@ -22,6 +29,7 @@ public class AgentFileInspector : IAgentFileInspector
 
     // ---- GrepFile ----
 
+    /// <inheritdoc/>
     public void GrepFile(IOSFile file, string pattern, bool isRegex, bool ignoreCase, int contextLines, int maxMatches,
         out string formattedMatches, out int totalMatchesFound, out bool isTruncated, out string errorMessage)
     {
@@ -129,7 +137,7 @@ public class AgentFileInspector : IAgentFileInspector
         if (scan.TimedOut)
         {
             truncated = true;
-            body.Append($"[scan stopped at line {scan.LinesRead}: time limit]\n");
+            body.Append(CultureInfo.InvariantCulture, $"[scan stopped at line {scan.LinesRead}: time limit]\n");
         }
         if (total > shown) truncated = true;
 
@@ -146,6 +154,7 @@ public class AgentFileInspector : IAgentFileInspector
 
     // ---- ReadFileLines ----
 
+    /// <inheritdoc/>
     public void ReadFileLines(IOSFile file, int startLine, int endLine,
         out string content, out int totalLines, out bool hasMoreBelow, out string errorMessage)
     {
@@ -186,7 +195,7 @@ public class AgentFileInspector : IAgentFileInspector
 
         if (scan.TimedOut)
         {
-            body.Append($"[scan stopped at line {scan.LinesRead}: time limit]\n");
+            body.Append(CultureInfo.InvariantCulture, $"[scan stopped at line {scan.LinesRead}: time limit]\n");
             return new ReadResult(body.ToString().TrimEnd('\n'), scan.LinesRead, true, "");
         }
 
@@ -201,6 +210,7 @@ public class AgentFileInspector : IAgentFileInspector
 
     // ---- GetFileOutline ----
 
+    /// <inheritdoc/>
     public void GetFileOutline(IOSFile file, int maxHeadings,
         out string outline, out int totalLines, out string errorMessage)
     {
@@ -249,7 +259,7 @@ public class AgentFileInspector : IAgentFileInspector
         else
             sb.Append(body);
         if (budget.Exhausted) sb.Append(Limits.BudgetNote).Append('\n');
-        if (scan.TimedOut) sb.Append($"[scan stopped at line {scan.LinesRead}: time limit]\n");
+        if (scan.TimedOut) sb.Append(CultureInfo.InvariantCulture, $"[scan stopped at line {scan.LinesRead}: time limit]\n");
 
         return new OutlineResult(sb.ToString().TrimEnd('\n'), scan.LinesRead, "");
     }
