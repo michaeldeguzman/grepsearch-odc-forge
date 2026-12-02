@@ -1,4 +1,4 @@
-# AgentFileNavigator
+# Agent File Navigator
 
 Current version: **1.0.1**. See the [CHANGELOG](CHANGELOG.md). Licensed under the [MIT License](LICENSE).
 
