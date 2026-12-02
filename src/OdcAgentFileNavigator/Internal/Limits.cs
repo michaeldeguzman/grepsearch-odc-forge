@@ -1,4 +1,4 @@
-namespace OdcAgentFileInspector.Internal;
+namespace OdcAgentFileNavigator.Internal;
 
 internal static class Limits
 {

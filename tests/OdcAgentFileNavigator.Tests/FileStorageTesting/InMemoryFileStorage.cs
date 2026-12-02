@@ -1,7 +1,7 @@
 using OutSystems.ExternalLibraries.SDK;
 using OutSystems.ExternalLibraries.SDK.FileStorage;
 
-namespace OdcAgentFileInspector.Tests.FileStorageTesting;
+namespace OdcAgentFileNavigator.Tests.FileStorageTesting;
 
 public sealed class TestFile : IOSFile
 {

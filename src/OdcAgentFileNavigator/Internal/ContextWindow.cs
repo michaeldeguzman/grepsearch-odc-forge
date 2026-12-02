@@ -1,4 +1,4 @@
-namespace OdcAgentFileInspector.Internal;
+namespace OdcAgentFileNavigator.Internal;
 
 internal readonly record struct OutLine(int LineNo, string Text, bool IsMatch, bool SeparatorBefore);
 

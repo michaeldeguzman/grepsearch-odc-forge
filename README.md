@@ -1,8 +1,8 @@
-# AgentFileInspector
+# AgentFileNavigator
 
-Current version: **1.0.0**. See the [CHANGELOG](CHANGELOG.md). Licensed under the [MIT License](LICENSE).
+Current version: **1.0.1**. See the [CHANGELOG](CHANGELOG.md). Licensed under the [MIT License](LICENSE).
 
-AgentFileInspector is an ODC External Library that gives an AI agent three read-only tools over one ODC `File` value: `GrepFile`, `ReadFileLines` and `GetFileOutline`. It lets an agent find the exact lines it needs in a long log, Markdown or CSV file without loading the whole file into the model. The library streams the file, so size does not matter to memory.
+AgentFileNavigator is an ODC External Library that gives an AI agent three read-only tools over one ODC `File` value: `GrepFile`, `ReadFileLines` and `GetFileOutline`. It lets an agent find the exact lines it needs in a long log, Markdown or CSV file without loading the whole file into the model. The library streams the file, so size does not matter to memory.
 
 It handles UTF-8 text, one file per call. It does not extract text from PDF or DOCX, it does not rank documents, and it does not index anything.
 
@@ -23,14 +23,14 @@ Use semantic search or BM25 to find the right document or passages, then use the
 
 ### From the Forge
 
-1. Install AgentFileInspector from the Forge.
+1. Install AgentFileNavigator from the Forge.
 2. Add its actions to your app as a dependency, and call them from a server action like any other library action.
 
 ### Build from source and upload
 
 You need the .NET 10 SDK, and `zip` if you use the build script.
 
-1. Run `./build.sh`. It runs the tests, publishes the library and writes `AgentFileInspector.zip`. Without bash, run `dotnet publish src/OdcAgentFileInspector/OdcAgentFileInspector.csproj -c Release --no-self-contained -o publish` and zip the contents of the `publish` folder to the root of a zip file.
+1. Run `./build.sh`. It runs the tests, publishes the library and writes `AgentFileNavigator.zip`. Without bash, run `dotnet publish src/OdcAgentFileNavigator/OdcAgentFileNavigator.csproj -c Release --no-self-contained -o publish` and zip the contents of the `publish` folder to the root of a zip file.
 2. Upload the zip as an External Logic library in ODC Portal and publish it.
 3. **Release the library as a version before you reference it.** A library that is only published cannot be referenced by an app.
 4. Add the released library's actions to your app as a dependency.
@@ -202,14 +202,14 @@ I asked five questions against a synthetic 7,084 line Markdown document and a sy
 
 File content is untrusted input to the model. A document can contain text written to steer the agent. Keep the agent's tools read-only, as these three are. In each wrapper, check that the current user may read the `DocumentId` before you pass the file on.
 
-The library writes to the ODC log in two places only, both at Error level, and only when an action fails unexpectedly: the fixed text `File storage error reading file` when the file storage layer throws, and the fixed text `Unexpected error in AgentFileInspector` for any other unexpected exception. Each entry carries the exception that was thrown, which the ODC logger records with its type, message and stack trace. The library adds no file key, pattern, line or file content to those entries. The exception message itself comes from .NET or the ODC file storage SDK, and the library cannot promise what it contains. Invalid regular expressions, binary files and a `startLine` past the end of the file are returned in `errorMessage` and are not logged. The library writes nothing below Error level.
+The library writes to the ODC log in two places only, both at Error level, and only when an action fails unexpectedly: the fixed text `File storage error reading file` when the file storage layer throws, and the fixed text `Unexpected error in AgentFileNavigator` for any other unexpected exception. Each entry carries the exception that was thrown, which the ODC logger records with its type, message and stack trace. The library adds no file key, pattern, line or file content to those entries. The exception message itself comes from .NET or the ODC file storage SDK, and the library cannot promise what it contains. Invalid regular expressions, binary files and a `startLine` past the end of the file are returned in `errorMessage` and are not logged. The library writes nothing below Error level.
 
 If your wrappers log tool calls, remember that the output is file content. If your documents are sensitive, do not log it, or log only metadata.
 
 ## Build and test
 
 ```bash
-./build.sh                 # runs the tests, publishes, writes AgentFileInspector.zip
+./build.sh                 # runs the tests, publishes, writes AgentFileNavigator.zip
 ./tools/make-fixtures.sh   # 1 MB and 20 MB synthetic logs and a Markdown spec in sample-files/ (gitignored)
 dotnet test --filter "Category=Perf"   # 50 MB scan, excluded from build.sh
 ```

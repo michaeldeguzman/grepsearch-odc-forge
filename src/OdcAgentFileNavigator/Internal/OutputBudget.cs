@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace OdcAgentFileInspector.Internal;
+namespace OdcAgentFileNavigator.Internal;
 
 /// <summary>Caps total UTF-8 output and clips individual lines.</summary>
 internal sealed class OutputBudget

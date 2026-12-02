@@ -1,15 +1,15 @@
 using System.Text;
-using OdcAgentFileInspector.Tests.FileStorageTesting;
+using OdcAgentFileNavigator.Tests.FileStorageTesting;
 using OutSystems.ExternalLibraries.SDK;
 using OutSystems.ExternalLibraries.SDK.FileStorage;
 
-namespace OdcAgentFileInspector.Tests;
+namespace OdcAgentFileNavigator.Tests;
 
 [TestFixture, NonParallelizable]
 public class GetFileOutlineTests
 {
     private InMemoryFileStorage _storage = null!;
-    private AgentFileInspector _sut = null!;
+    private AgentFileNavigator _sut = null!;
 
     [SetUp]
     public void SetUp()
@@ -17,7 +17,7 @@ public class GetFileOutlineTests
         _storage = new InMemoryFileStorage();
         FileStorage.Reset();
         FileStorage.Configure(() => _storage);
-        _sut = new AgentFileInspector();
+        _sut = new AgentFileNavigator();
     }
 
     [TearDown]

@@ -1,7 +1,7 @@
 using System.Reflection;
 using OutSystems.ExternalLibraries.SDK;
 
-namespace OdcAgentFileInspector.Tests;
+namespace OdcAgentFileNavigator.Tests;
 
 /// <summary>
 /// ODC rejects the upload (OS-ELG-MODL-05009) when IconResourceName does not match an embedded resource.
@@ -12,11 +12,12 @@ public class IconResourceTests
     [Test]
     public void IconResourceName_MatchesAnEmbeddedPngResource()
     {
-        var attribute = typeof(IAgentFileInspector).GetCustomAttribute<OSInterfaceAttribute>();
+        var attribute = typeof(IAgentFileNavigator).GetCustomAttribute<OSInterfaceAttribute>();
         Assert.That(attribute, Is.Not.Null);
-        Assert.That(attribute!.IconResourceName, Is.Not.Empty);
+        Assert.That(attribute!.Name, Is.EqualTo("AgentFileNavigator"));
+        Assert.That(attribute.IconResourceName, Is.EqualTo("OdcAgentFileNavigator.Resources.AgentFileNavigator.png"));
 
-        var assembly = typeof(IAgentFileInspector).Assembly;
+        var assembly = typeof(IAgentFileNavigator).Assembly;
         using var stream = assembly.GetManifestResourceStream(attribute.IconResourceName!);
         Assert.That(stream, Is.Not.Null,
             $"No embedded resource named '{attribute.IconResourceName}'. Found: {string.Join(", ", assembly.GetManifestResourceNames())}");

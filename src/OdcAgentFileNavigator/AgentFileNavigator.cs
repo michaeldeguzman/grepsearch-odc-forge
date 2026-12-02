@@ -3,26 +3,26 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using OdcAgentFileInspector.Internal;
+using OdcAgentFileNavigator.Internal;
 using OutSystems.ExternalLibraries.SDK;
 using OutSystems.ExternalLibraries.SDK.FileStorage.Exceptions;
 
-namespace OdcAgentFileInspector;
+namespace OdcAgentFileNavigator;
 
 /// <summary>
-/// Implements <see cref="IAgentFileInspector"/>. Streams the file line by line, applies fixed limits
+/// Implements <see cref="IAgentFileNavigator"/>. Streams the file line by line, applies fixed limits
 /// (output size, line length, scan time) and returns problems in <c>errorMessage</c> instead of throwing.
 /// </summary>
-public class AgentFileInspector : IAgentFileInspector
+public class AgentFileNavigator : IAgentFileNavigator
 {
     private readonly ILogger _logger;
 
     /// <summary>Creates the library with the logger that ODC provides.</summary>
     /// <param name="logger">Logger for unexpected errors. A null value falls back to a logger that discards everything.</param>
-    public AgentFileInspector(ILogger logger) => _logger = logger ?? NullLogger.Instance;
+    public AgentFileNavigator(ILogger logger) => _logger = logger ?? NullLogger.Instance;
 
     /// <summary>Creates the library without logging. Used by tests and callers outside ODC.</summary>
-    public AgentFileInspector() : this(NullLogger.Instance) { }
+    public AgentFileNavigator() : this(NullLogger.Instance) { }
 
     /// <summary>Overall scan deadline. Tests shorten it; production uses Limits.ScanDeadline.</summary>
     internal TimeSpan ScanDeadline { get; set; } = Limits.ScanDeadline;
@@ -279,7 +279,7 @@ public class AgentFileInspector : IAgentFileInspector
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Unexpected error in AgentFileInspector");
+            _logger.LogError(ex, "Unexpected error in AgentFileNavigator");
             return onError(Limits.GenericError);
         }
     }

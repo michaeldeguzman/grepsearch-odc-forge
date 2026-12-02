@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace OdcAgentFileInspector.Internal;
+namespace OdcAgentFileNavigator.Internal;
 
 /// <summary>
 /// Decides whether a line matches. Literal mode uses ordinal comparison.

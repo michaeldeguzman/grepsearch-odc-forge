@@ -11,7 +11,7 @@
     <PackageReference Include="NUnit3TestAdapter" Version="5.2.0" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\OdcAgentFileInspector\OdcAgentFileInspector.csproj" />
+    <ProjectReference Include="..\..\src\OdcAgentFileNavigator\OdcAgentFileNavigator.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="NUnit.Framework" />

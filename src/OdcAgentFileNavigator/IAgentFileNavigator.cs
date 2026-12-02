@@ -1,16 +1,16 @@
 using OutSystems.ExternalLibraries.SDK;
 
-namespace OdcAgentFileInspector;
+namespace OdcAgentFileNavigator;
 
 /// <summary>
 /// Read-only navigation of a text <see cref="IOSFile"/> by line number: grep, line-range read and Markdown outline.
 /// Every action streams the file, never throws to the caller, and reports problems in <c>errorMessage</c>.
 /// </summary>
 [OSInterface(
-    Name = "AgentFileInspector",
-    Description = "Search, read and outline a text File by line number without loading it into memory. Built for AI agent tools, works in any app.",
-    IconResourceName = "OdcAgentFileInspector.Resources.AgentFileInspector.png")]
-public interface IAgentFileInspector
+    Name = "AgentFileNavigator",
+    Description = "Grep, read and outline a text File by line number without loading it into memory. Built for AI agent tools, works in any app.",
+    IconResourceName = "OdcAgentFileNavigator.Resources.AgentFileNavigator.png")]
+public interface IAgentFileNavigator
 {
     /// <summary>
     /// Searches a UTF-8 text, log, CSV or Markdown file for literal text or a regular expression and returns

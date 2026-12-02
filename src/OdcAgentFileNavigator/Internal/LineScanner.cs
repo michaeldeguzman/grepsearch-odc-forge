@@ -2,7 +2,7 @@ using System.Text;
 using OutSystems.ExternalLibraries.SDK;
 using OutSystems.ExternalLibraries.SDK.FileStorage;
 
-namespace OdcAgentFileInspector.Internal;
+namespace OdcAgentFileNavigator.Internal;
 
 internal sealed record ScanResult(bool IsBinary, int LinesRead, long Bytes, bool TimedOut);
 

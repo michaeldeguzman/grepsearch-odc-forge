@@ -1,4 +1,4 @@
-namespace OdcAgentFileInspector.Internal;
+namespace OdcAgentFileNavigator.Internal;
 
 /// <summary>ATX heading detection: up to 3 leading spaces, 1 to 4 '#', one space, then text.</summary>
 internal static class MarkdownHeading
