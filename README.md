@@ -8,7 +8,7 @@ It handles UTF-8 text, one file per call. It does not extract text from PDF or D
 
 ## When to use it
 
-Use semantic search or BM25 to find the right document, then use these actions to find the right lines inside it.
+Use semantic search or BM25 to find the right document or passages, then use these actions to find every exact line inside it.
 
 | You need to | Use |
 |---|---|
