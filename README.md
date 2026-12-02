@@ -139,13 +139,15 @@ Each wrapper gets the `Document` by `DocumentId`, returns `Document not found.` 
 
 ### Recommended tool and parameter descriptions
 
-The model chooses tools from these texts, so write them for the model. In my build, Mentor set the agent wrappers' input descriptions to the bare parameter names. Check yours and replace them with the texts below. They are the ones I tested.
+The model chooses tools from these texts, so write them for the model. In my build, Mentor, the OutSystems AI assistant that generated my app elements, set the agent wrappers' input descriptions to the bare parameter names. Check yours and replace them with the texts below. They are the ones I tested.
 
 Action descriptions:
 
-- `Agent_GrepFile`: Searches a text, log, CSV or Markdown document for literal text or a regular expression and returns matching line numbers with surrounding context. Use this first to find identifiers, error codes, clause numbers, headings or keywords without reading the whole document. Then use ReadFileLines to read around a match.
+- `Agent_GrepFile`: Searches a text, log, CSV or Markdown document for exact text and returns matching line numbers with surrounding context. Use this first to find identifiers, error codes, clause numbers, headings or keywords without reading the whole document. Then use ReadFileLines to read around a match.
 - `Agent_ReadFileLines`: Reads a range of lines (1-based, inclusive, max 200). Read only what you need: when reading a section, stop at the next heading of the same or higher level from the outline.
 - `Agent_GetFileOutline`: Returns a document's line count, size and Markdown headings with line numbers. Call this first on unfamiliar Markdown documents to decide where to read.
+
+The `Agent_GrepFile` description I tested also mentioned regular expressions. I removed that because the wrapper searches literally.
 
 Parameter descriptions:
 
