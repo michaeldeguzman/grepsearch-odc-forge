@@ -184,6 +184,8 @@ A ready-made agentic app and a demo app are planned for the Forge.
 
 I asked five questions against a synthetic 7,084 line Markdown document and a synthetic 20 MB log. One model, one run per row, so treat the numbers as observations, not a benchmark.
 
+The test files are in spike-files/ and demo-files/, so you can rerun every question.
+
 | Question | Result |
 |---|---|
 | Which unit describes rule VR-01232 | Correct, 1 call, 2,942 ms |
